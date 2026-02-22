@@ -1,0 +1,26 @@
+{
+  "db": {
+    "host": "localhost",
+    "user": "root",
+    "password": "29011989",
+    "database": "namua",
+    "waitForConnections": true,
+    "connectionLimit": 5,
+    "queueLimit": 0
+  },
+  "admins": ["6285730012324", "6285231412324", "6285292961993", "6281548929293"],
+  "admins_raw": ["255675242426487", "139754075119826"],
+  "groups": {
+    "omzet_harian": "CAFE PUSAT",
+    "omzet_harian_id": "120363147815009475@g.us",
+    "hod_namua": "HOD NAMUA",
+    "hod_namua_id": "120363239042303962@g.us",
+    "superteam_namua": "SUPERTEAM NAMUA",
+    "superteam_namua_id": "120363221130631505@g.us"
+  },
+  "schedule": {
+    "daily_omzet": "0 10 * * *",
+    "reservasi_reminder": "00 07 * * *",
+    "timezone": "Asia/Jakarta"
+  }
+}

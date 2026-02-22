@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WA Bot Settings</title>
+  <style>
+    body{font-family:system-ui,Arial;margin:20px}
+    textarea{width:100%;height:400px;font-family:monospace}
+    button{padding:8px 12px;margin:6px}
+  </style>
+</head>
+<body>
+  <h1>WA Bot Settings</h1>
+  <p>Edit JSON config and click Save. Use Restart to apply via PM2.</p>
+  <div>
+    <textarea id="cfg"></textarea>
+  </div>
+  <div>
+    <button id="save">Save</button>
+    <button id="restart">Save & Restart</button>
+  </div>
+  <pre id="out"></pre>
+
+  <script>
+    async function load(){
+      const r = await fetch('/api/config');
+      if(!r.ok){document.getElementById('out').textContent='Failed load config';return}
+      const j = await r.json();
+      document.getElementById('cfg').value = JSON.stringify(j, null, 2);
+    }
+    document.getElementById('save').addEventListener('click', async ()=>{
+      try{
+        const data = JSON.parse(document.getElementById('cfg').value);
+        const r = await fetch('/api/config',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+        const j = await r.json();
+        document.getElementById('out').textContent = JSON.stringify(j, null, 2);
+      }catch(e){document.getElementById('out').textContent = 'Invalid JSON: '+e}
+    });
+    document.getElementById('restart').addEventListener('click', async ()=>{
+      try{
+        const data = JSON.parse(document.getElementById('cfg').value);
+        await fetch('/api/config',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+        const r = await fetch('/api/restart',{method:'POST'});
+        const j = await r.json();
+        document.getElementById('out').textContent = JSON.stringify(j, null, 2);
+      }catch(e){document.getElementById('out').textContent = 'Error: '+e}
+    });
+
+    load();
+  </script>
+</body>
+</html>

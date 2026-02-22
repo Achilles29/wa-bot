@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS wa_pending_admins (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  phone_number VARCHAR(30) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_pending_phone (phone_number)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
